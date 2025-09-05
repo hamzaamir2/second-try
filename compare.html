@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Products</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-color: #FF1744;
+      --secondary-color: #00E676;
+      --accent-color: #FFD600;
+      --tertiary-color: #00B0FF;
+      --dark-color: #212121;
+      --light-color: #FFFFFF
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background-color: var(--light-color);
+      color: var(--dark-color);
+      overflow-x: hidden
+    }
+
+    .navbar {
+      background-color: var(--light-color);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+      padding: 15px 0;
+      border-bottom: 3px solid var(--accent-color)
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 2.2rem;
+      color: var(--primary-color) !important;
+      text-shadow: 2px 2px 0 var(--accent-color)
+    }
+
+    .navbar-brand img {
+      height: 70px;
+      margin-right: 15px;
+      transition: transform .3s
+    }
+
+    .navbar-brand:hover img {
+      transform: scale(1.1)
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: var(--dark-color) !important;
+      margin: 0 10px;
+      transition: all .3s;
+      font-size: 1.1rem;
+      position: relative
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+      transform: translateY(-2px)
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: var(--accent-color);
+      transition: width .3s
+    }
+
+    .nav-link:hover::after {
+      width: 100%
+    }
+
+    .dropdown-menu {
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, .1);
+      border: none;
+      margin-top: 10px
+    }
+
+    .dropdown-item {
+      font-weight: 500;
+      transition: all .3s
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--primary-color);
+      color: #fff
+    }
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      position: relative
+    }
+
+    .search-input {
+      border-radius: 25px;
+      padding-left: 15px;
+      border: 1px solid #ddd;
+      transition: width .4s ease, opacity .3s ease;
+      width: 0;
+      opacity: 0;
+      visibility: hidden
+    }
+
+    .search-input.active {
+      width: 200px;
+      opacity: 1;
+      visibility: visible;
+      padding: 5px 15px;
+      margin-right: 10px
+    }
+
+    .search-icon {
+      font-size: 1.3rem;
+      color: var(--dark-color);
+      cursor: pointer;
+      transition: color .3s, transform .2s;
+      display: flex;
+      align-items: center
+    }
+
+    .search-icon:hover {
+      color: var(--primary-color);
+      transform: scale(1.1)
+    }
+
+    .cart-icon {
+      font-size: 1.4rem;
+      color: var(--dark-color);
+      margin-left: 15px
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: var(--primary-color);
+      color: #fff;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px
+    }
+
+    footer {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--tertiary-color) 100%);
+      color: #fff;
+      padding: 60px 0 30px;
+      margin-top: 80px;
+      position: relative;
+      overflow: hidden
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(to right, var(--accent-color), var(--secondary-color))
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, .2)
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0
+    }
+
+    .footer-links li {
+      margin-bottom: 12px
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, .9);
+      text-decoration: none;
+      transition: all .3s;
+      font-weight: 500;
+      display: inline-block
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-color);
+      transform: translateX(5px)
+    }
+
+    .social-icons {
+      display: flex;
+      margin-top: 25px
+    }
+
+    .social-icon {
+      width: 50px;
+      height: 50px;
+      background-color: rgba(255, 255, 255, .2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      color: #fff;
+      transition: all .3s;
+      font-size: 1.3rem
+    }
+
+    .social-icon:hover {
+      background-color: var(--accent-color);
+      transform: translateY(-5px)
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 40px;
+      margin-top: 30px;
+      border-top: 2px solid rgba(255, 255, 255, .2);
+      color: rgba(255, 255, 255, .8);
+      font-size: 1.1rem
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 8px;
+      z-index: 100
+    }
+
+    .skip-link:focus {
+      top: 0
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="/images/Logo.png" alt="ToyoToys Logo" />ToyoToys
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="category.html" id="navbarDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="category.html?cat=toys">Toys</a></li>
+                <li><a class="dropdown-item" href="category.html?cat=games">Games</a></li>
+                <li><a class="dropdown-item" href="category.html?cat=cards">Cards</a></li>
+
+                <li><a class="dropdown-item" href="category.html?cat=dolls">Dolls</a></li>
+                <li><a class="dropdown-item" href="category.html?cat=educational">Educational</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="brandDropdown" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">Brands</a>
+              <ul class="dropdown-menu" aria-labelledby="brandDropdown">
+                <li><a class="dropdown-item" href="category.html?brand=Mattel">Mattel</a></li>
+                <li><a class="dropdown-item" href="category.html?brand=Lego">Lego</a></li>
+                <li><a class="dropdown-item" href="category.html?brand=Hasbro">Hasbro</a></li>
+                <li><a class="dropdown-item" href="category.html?brand=Barbie">Barbie</a></li>
+                <li><a class="dropdown-item" href="category.html?brand=Hot Wheels">Hot Wheels</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="ageDropdown" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">Age</a>
+              <ul class="dropdown-menu" aria-labelledby="ageDropdown">
+                <li><a class="dropdown-item" href="category.html?age=2-4 yrs">2-4 yrs</a></li>
+                <li><a class="dropdown-item" href="category.html?age=5-7 yrs">5-7 yrs</a></li>
+                <li><a class="dropdown-item" href="category.html?age=8-12 yrs">8-12 yrs</a></li>
+                <li><a class="dropdown-item" href="category.html?age=12+ yrs">12+ yrs</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="compare.html">Compare</a>
+            </li>
+
+
+
+            <div class="d-flex align-items-center ms-3">
+              <div class="search-container me-3">
+                <input type="text" class="form-control search-input" placeholder="Search toys..." id="searchInput" />
+                <i class="fas fa-magnifying-glass search-icon" id="searchToggle" aria-label="Toggle Search"></i>
+              </div>
+
+              <a class="nav-link position-relative" href="cart.html" aria-label="Shopping Cart">
+                <i class="fas fa-shopping-cart cart-icon"></i>
+                <span class="cart-count" id="cart-count">0</span>
+              </a>
+            </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- Compare Section -->
+  <section id="compare" class="page-section py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">🔍 Product Comparison</h2>
+      <p class="text-center mb-5">Choose any two toys to compare side by side.</p>
+
+      <!-- Dropdowns -->
+      <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+          <select class="form-select" id="product1">
+            <option value="">👉 Select First Product</option>
+            <option value="1">Building Blocks Set</option>
+            <option value="2">Remote Control Car</option>
+            <option value="3">Puzzle Game</option>
+            <option value="4">Robot Toy</option>
+            <option value="5">Toy Train Set</option>
+            <option value="6">Kids T-Shirt</option>
+            <option value="7">Children's Jeans</option>
+            <option value="8">Kids Jacket</option>
+            <option value="9">Children's Dress</option>
+            <option value="10">Kids Shorts</option>
+            <option value="11">Board Game</option>
+            <option value="12">Card Game Set</option>
+            <option value="13">Video Game</option>
+            <option value="14">Puzzle Adventure</option>
+            <option value="15">Strategy Game</option>
+            <option value="16">Princess Doll</option>
+            <option value="17">Action Figure</option>
+            <option value="18">Baby Doll</option>
+            <option value="19">Doll House</option>
+            <option value="20">Doll Accessories</option>
+            <option value="21">Science Kit</option>
+            <option value="22">ABC Learning Set</option>
+            <option value="23">Math Game</option>
+            <option value="24">Art Supplies</option>
+            <option value="25">Reading Books</option>
+            <option value="26">Kids Bicycle</option>
+            <option value="27">Soccer Ball</option>
+            <option value="28">Swing Set</option>
+            <option value="29">Play Tent</option>
+            <option value="30">Water Gun</option>
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <select class="form-select" id="product2">
+            <option value="">👉 Select Second Product</option>
+            <option value="1">Building Blocks Set</option>
+            <option value="2">Remote Control Car</option>
+            <option value="3">Puzzle Game</option>
+            <option value="4">Robot Toy</option>
+            <option value="5">Toy Train Set</option>
+            <option value="6">Kids T-Shirt</option>
+            <option value="7">Children's Jeans</option>
+            <option value="8">Kids Jacket</option>
+            <option value="9">Children's Dress</option>
+            <option value="10">Kids Shorts</option>
+            <option value="11">Board Game</option>
+            <option value="12">Card Game Set</option>
+            <option value="13">Video Game</option>
+            <option value="14">Puzzle Adventure</option>
+            <option value="15">Strategy Game</option>
+            <option value="16">Princess Doll</option>
+            <option value="17">Action Figure</option>
+            <option value="18">Baby Doll</option>
+            <option value="19">Doll House</option>
+            <option value="20">Doll Accessories</option>
+            <option value="21">Science Kit</option>
+            <option value="22">ABC Learning Set</option>
+            <option value="23">Math Game</option>
+            <option value="24">Art Supplies</option>
+            <option value="25">Reading Books</option>
+            <option value="26">Kids Bicycle</option>
+            <option value="27">Soccer Ball</option>
+            <option value="28">Swing Set</option>
+            <option value="29">Play Tent</option>
+            <option value="30">Water Gun</option>
+          </select>
+        </div>
+      </div>
+
+
+      <!-- Comparison Table -->
+      <div class="comparison-table-container">
+        <table class="table table-bordered comparison-table">
+          <thead class="table-dark">
+            <tr>
+              <th>Feature</th>
+              <th id="compare-header-1">Product 1</th>
+              <th id="compare-header-2">Product 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Material</td>
+              <td id="compare-material-1">-</td>
+              <td id="compare-material-2">-</td>
+            </tr>
+            <tr>
+              <td>Warranty</td>
+              <td id="compare-warranty-1">-</td>
+              <td id="compare-warranty-2">-</td>
+            </tr>
+            <tr>
+              <td>Price</td>
+              <td id="compare-price-1">-</td>
+              <td id="compare-price-2">-</td>
+            </tr>
+            <tr>
+              <td>Best For</td>
+              <td id="compare-bestfor-1">-</td>
+              <td id="compare-bestfor-2">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="footer-logo">ToyoToys</div>
+          <p>Your one-stop shop for magical toys that inspire creativity and bring joy to children everywhere.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Legal</h5>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2023 ToyoToys. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+
+    const compareProducts = [
+      { id: 1, name: "Building Blocks Set", price: "$24.99", material: "Plastic", warranty: "6 Months", bestFor: "Creative Kids" },
+      { id: 2, name: "Remote Control Car", price: "$34.99", material: "ABS Plastic", warranty: "1 Year", bestFor: "Racing Fun" },
+      { id: 3, name: "Puzzle Game", price: "$19.99", material: "Cardboard", warranty: "No Warranty", bestFor: "Brain Training" },
+      { id: 4, name: "Robot Toy", price: "$39.99", material: "Metal + Plastic", warranty: "1 Year", bestFor: "STEM Learning" },
+      { id: 5, name: "Toy Train Set", price: "$29.99", material: "Plastic", warranty: "6 Months", bestFor: "Creative Play" },
+
+      { id: 6, name: "Chess Set", price: "$18.99", material: "Wood", warranty: "1 Year", bestFor: "Strategic Thinking" },
+      { id: 7, name: "Ludo Game", price: "$12.99", material: "Cardboard", warranty: "No Warranty", bestFor: "Family Fun" },
+      { id: 8, name: "Snakes & Ladders", price: "$10.99", material: "Cardboard", warranty: "No Warranty", bestFor: "Kids Fun" },
+      { id: 9, name: "Rubik's Cube", price: "$11.99", material: "Plastic", warranty: "6 Months", bestFor: "Brain Training" },
+      { id: 10, name: "Jenga", price: "$15.99", material: "Wood", warranty: "6 Months", bestFor: "Party Game" },
+
+      { id: 11, name: "Board Game", price: "$22.99", material: "Cardboard + Plastic", warranty: "No Warranty", bestFor: "Family Night" },
+      { id: 12, name: "Card Game Set", price: "$14.99", material: "Cardboard", warranty: "No Warranty", bestFor: "Party Game" },
+      { id: 13, name: "Video Game", price: "$49.99", material: "Digital", warranty: "1 Year", bestFor: "Gamers" },
+      { id: 14, name: "Puzzle Adventure", price: "$19.99", material: "Cardboard", warranty: "No Warranty", bestFor: "Brain Fun" },
+      { id: 15, name: "Strategy Game", price: "$29.99", material: "Wood + Plastic", warranty: "No Warranty", bestFor: "Teens & Adults" },
+
+      { id: 16, name: "Princess Doll", price: "$24.99", material: "Plastic + Fabric", warranty: "6 Months", bestFor: "Role Play" },
+      { id: 17, name: "Action Figure", price: "$19.99", material: "Plastic", warranty: "6 Months", bestFor: "Collectible Fans" },
+      { id: 18, name: "Baby Doll", price: "$29.99", material: "Soft Plastic", warranty: "6 Months", bestFor: "Toddlers" },
+      { id: 19, name: "Doll House", price: "$49.99", material: "Wood + Plastic", warranty: "1 Year", bestFor: "Creative Play" },
+      { id: 20, name: "Doll Accessories", price: "$14.99", material: "Plastic", warranty: "No Warranty", bestFor: "Doll Lovers" },
+
+      { id: 21, name: "Science Kit", price: "$34.99", material: "Mixed Materials", warranty: "1 Year", bestFor: "STEM Kids" },
+      { id: 22, name: "ABC Learning Set", price: "$19.99", material: "Plastic", warranty: "6 Months", bestFor: "Early Learning" },
+      { id: 23, name: "Math Game", price: "$24.99", material: "Cardboard", warranty: "No Warranty", bestFor: "Learning Math" },
+      { id: 24, name: "Art Supplies", price: "$29.99", material: "Mixed Materials", warranty: "No Warranty", bestFor: "Creative Kids" },
+      { id: 25, name: "Reading Books", price: "$14.99", material: "Paper", warranty: "No Warranty", bestFor: "Learning to Read" },
+
+      { id: 26, name: "Kids Bicycle", price: "$79.99", material: "Metal + Rubber", warranty: "1 Year", bestFor: "Outdoor Riding" },
+      { id: 27, name: "Soccer Ball", price: "$19.99", material: "Synthetic Leather", warranty: "6 Months", bestFor: "Sports Fun" },
+      { id: 28, name: "Swing Set", price: "$149.99", material: "Metal + Plastic", warranty: "2 Years", bestFor: "Backyard Play" },
+      { id: 29, name: "Play Tent", price: "$39.99", material: "Fabric + Plastic", warranty: "1 Year", bestFor: "Indoor Play" },
+      { id: 30, name: "Water Gun", price: "$14.99", material: "Plastic", warranty: "3 Months", bestFor: "Summer Fun" }
+    ];
+
+
+
+    function updateTable(selectId, colNum) {
+      let val = $(`#${selectId}`).val();
+      if (val) {
+        let product = compareProducts[val - 1];
+        $(`#compare-header-${colNum}`).text(product.name);
+        $(`#compare-material-${colNum}`).text(product.material);
+        $(`#compare-warranty-${colNum}`).text(product.warranty);
+        $(`#compare-price-${colNum}`).text(product.price);
+        $(`#compare-bestfor-${colNum}`).text(product.bestFor);
+      }
+    }
+
+    $("#product1").change(() => updateTable("product1", 1));
+    $("#product2").change(() => updateTable("product2", 2));
+
+    // Search toggle
+    $("#searchToggle").on("click", function () {
+      $("#searchInput").toggleClass("active").focus();
+    });
+  </script>
+</body>
+
+</html>
